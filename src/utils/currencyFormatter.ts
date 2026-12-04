@@ -7,6 +7,7 @@ const formatter = new Intl.NumberFormat("en-US", {
 export enum CurrencySymbols {
   euro = "€",
   euroFull = "EUR",
+  dollar = "$",
 }
 
 const currencyFormatter = (val?: string | number | null, symbol?: string) => {
@@ -20,7 +21,9 @@ const currencyFormatter = (val?: string | number | null, symbol?: string) => {
 
   // there happens to be an unprintable character inserted between the currency text
   // and the value (char-code: 160) hence the regex
-  return formatter.format(value).replace("EUR", symbol ?? CurrencySymbols.euro);
+  return formatter
+    .format(value)
+    .replace(/EUR|€/g, symbol ?? CurrencySymbols.euro);
 };
 
 export default currencyFormatter;
